@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Vishal RTPS AutoFill",
+  "version": "8.0",
+  "description": "Auto-fills RTPS Income, Caste, and Residence Certificate application forms.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Vishal RTPS AutoFill"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "all_frames": true
+    }
+  ]
+}

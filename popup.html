@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Vishal RTPS AutoFill</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; width: 380px; padding: 16px; margin: 0; background: #f9fafb; color: #111827; }
+    h2 { font-size: 18px; margin-top: 0; margin-bottom: 16px; color: #2563eb; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px; text-align: center; }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #4b5563; }
+    input, select { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #d1d5db; border-radius: 4px; font-size: 14px; }
+    .flex { display: flex; gap: 8px; }
+    .flex > div { flex: 1; }
+    button { width: 100%; padding: 10px; background: #2563eb; color: white; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 8px; transition: background 0.2s; }
+    button:hover { background: #1d4ed8; }
+    .btn-secondary { background: #10b981; }
+    .btn-secondary:hover { background: #059669; }
+    .section-title { font-size: 14px; font-weight: bold; margin-top: 16px; margin-bottom: 8px; color: #374151; background: #e5e7eb; padding: 6px 8px; border-radius: 4px; }
+    .scroll-area { max-height: 450px; overflow-y: auto; padding-right: 4px; margin-bottom: 12px; }
+    .radio-group { display: flex; gap: 12px; background: #f3f4f6; padding: 10px; border-radius: 6px; border: 1px solid #e5e7eb; margin-bottom: 12px; font-size: 13px; font-weight: 500; }
+    .radio-group label { display: flex; align-items: center; gap: 4px; font-weight: normal; font-size: 13px; margin: 0; cursor: pointer;}
+  </style>
+</head>
+<body>
+  <h2>✨ Vishal RTPS AutoFill</h2>
+  
+  <div class="flex" style="margin-bottom: 12px;">
+      <select id="profile_selector" style="background: #e0e7ff; font-weight: bold; padding: 10px; border-color: #c7d2fe; color: #3730a3;">
+          <option value="profile1">👤 Person 1 Profile</option>
+          <option value="profile2">👤 Person 2 Profile</option>
+      </select>
+  </div>
+
+  <div class="radio-group">
+      <label><input type="radio" name="cert_type" value="income" checked> Income</label>
+      <label><input type="radio" name="cert_type" value="caste"> Caste</label>
+      <label><input type="radio" name="cert_type" value="residence"> Residence</label>
+  </div>
+
+  <button id="fillBtn" class="btn-secondary">⚡ Auto-Fill Form Now</button>
+  <button id="saveBtn">💾 Save Details</button>
+
+  <div class="scroll-area">
+      <div class="section-title">Personal Info</div>
+      <div class="flex">
+          <div class="form-group"><label>Salutation</label>
+              <select id="salutation">
+                  <option value="">None</option>
+                  <option value="श्री">श्री (Mr.)</option>
+                  <option value="श्रीमती">श्रीमती (Mrs.)</option>
+                  <option value="सुश्री">सुश्री (Miss)</option>
+              </select>
+          </div>
+          <div class="form-group"><label>Gender</label>
+              <select id="gender">
+                  <option value="">Select...</option>
+                  <option value="M">Male</option>
+                  <option value="F">Female</option>
+                  <option value="T">Transgender</option>
+              </select>
+          </div>
+      </div>
+      <div class="form-group"><label>Name (English)</label><input type="text" id="name_en"></div>
+      <div class="form-group"><label>Name (Hindi)</label><input type="text" id="name_hi"></div>
+      <div class="form-group"><label>Father's Name (English)</label><input type="text" id="father_name_en"></div>
+      <div class="form-group"><label>Father's Name (Hindi)</label><input type="text" id="father_name_hi"></div>
+      <div class="form-group"><label>Mother's Name (English)</label><input type="text" id="mother_name_en"></div>
+      <div class="form-group"><label>Mother's Name (Hindi)</label><input type="text" id="mother_name_hi"></div>
+      <div class="form-group"><label>Husband's Name (English)</label><input type="text" id="husband_name_en"></div>
+      <div class="form-group"><label>Husband's Name (Hindi)</label><input type="text" id="husband_name_hi"></div>
+      <div class="flex">
+          <div class="form-group"><label>Mobile</label><input type="text" id="mobile"></div>
+          <div class="form-group"><label>Email</label><input type="email" id="email"></div>
+      </div>
+
+      <div class="section-title">Address Info</div>
+      <div class="flex">
+          <div class="form-group"><label>State</label><input type="text" id="state" value="Bihar"></div>
+          <div class="form-group"><label>District</label><input type="text" id="district"></div>
+      </div>
+      <div class="flex">
+          <div class="form-group"><label>Sub-Division</label><input type="text" id="sub_division"></div>
+          <div class="form-group"><label>Block</label><input type="text" id="block"></div>
+      </div>
+      <div class="form-group"><label>Local Body Type</label>
+          <select id="local_body_type">
+              <option value="">Select...</option>
+              <option value="Gram Panchayat">Gram Panchayat</option>
+              <option value="Municipal Corporation">Municipal Corporation</option>
+              <option value="Municipality">Municipality (Nagar Parishad)</option>
+              <option value="Town Panchayat">Town Panchayat (Nagar Panchayat)</option>
+          </select>
+      </div>
+      <div class="flex">
+          <div class="form-group"><label>Ward No.</label><input type="text" id="ward_no"></div>
+          <div class="form-group"><label>Village/Town</label><input type="text" id="village"></div>
+      </div>
+      <div class="flex">
+          <div class="form-group"><label>Post Office</label><input type="text" id="post_office"></div>
+          <div class="form-group"><label>Police Station</label><input type="text" id="police_station"></div>
+      </div>
+      <div class="form-group"><label>PIN Code</label><input type="text" id="pin_code"></div>
+
+      <div class="section-title">Other Details</div>
+      <div class="flex">
+          <div class="form-group"><label>Profession / Occupation</label><input type="text" id="profession"></div>
+          <div class="form-group"><label>Purpose</label><input type="text" id="purpose"></div>
+      </div>
+
+      <!-- Specific Sections -->
+      <div id="income_section">
+          <div class="section-title" style="background:#fef3c7; color:#92400e;">Income Details (Required)</div>
+          <div class="form-group"><label>Income (Government)</label><input type="number" id="income_govt"></div>
+          <div class="form-group"><label>Income (Agriculture)</label><input type="number" id="income_agri"></div>
+          <div class="form-group"><label>Income (Business)</label><input type="number" id="income_business"></div>
+          <div class="form-group"><label>Income (Other Sources)</label><input type="number" id="income_other"></div>
+      </div>
+
+      <div id="caste_section" style="display: none;">
+          <div class="section-title" style="background:#dcfce7; color:#166534;">Caste Details (Required)</div>
+          <div class="form-group"><label>Category (Varg)</label><input type="text" id="category"></div>
+          <div class="form-group"><label>Caste (Jati)</label><input type="text" id="caste"></div>
+      </div>
+
+      <div id="residence_section" style="display: none;">
+          <div class="section-title" style="background:#e0e7ff; color:#3730a3;">Residence Details (Required)</div>
+          <div class="form-group"><label>Type of Residence</label>
+              <select id="residence_type">
+                  <option value="">Select...</option>
+                  <option value="Permanent">Permanent (स्थायी)</option>
+                  <option value="Temporary">Temporary (अस्थायी)</option>
+              </select>
+          </div>
+      </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
